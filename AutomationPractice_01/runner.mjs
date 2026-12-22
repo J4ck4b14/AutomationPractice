@@ -37,8 +37,8 @@ console.time('Execution');
 
 const tests = [
     { name: 'Login', duration: 1000, shouldPass: true, shouldThrow: false },
-    { name: 'Checkout', duration: 2000, shouldPass: false, shouldThrow: false },
-    { name: 'Inventory', duration: 800, shouldPass: true, shouldThrow: true },
+    { name: 'Checkout', duration: 2000, shouldPass: true, shouldThrow: false },
+    { name: 'Inventory', duration: 800, shouldPass: true, shouldThrow: false },
     { name: 'Logout', duration: 1500, shouldPass: true, shouldThrow: false }
 ];
 
