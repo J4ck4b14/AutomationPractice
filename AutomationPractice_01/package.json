@@ -1,0 +1,15 @@
+{
+  "name": "automationpractice_01",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test analyzer.test.mjs",
+    "automation": "node runner.mjs",
+    "validate": "node --test analyzer.test.mjs && node runner.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

@@ -1,0 +1,32 @@
+# Node.js dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Test reports and coverage
+test_results.json
+test-results/
+playwright-report/
+playwright/.cache/
+coverage/
+
+# Logs
+*.log
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+playwright/.auth/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
