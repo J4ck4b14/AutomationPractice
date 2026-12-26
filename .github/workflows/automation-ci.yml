@@ -33,7 +33,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: test-report
-          path: ./AutomationPractice_01/test-results.json
+          path: ./AutomationPractice_01/test_results.json
           retention-days: 7
 
   playwright:
