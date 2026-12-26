@@ -70,5 +70,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: playwright-test-results
-          directory: ./AutomationPractice_02/playwright-report/
+          path: ./AutomationPractice_02/playwright-report/
           retention-days: 7
