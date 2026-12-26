@@ -3,28 +3,63 @@ name: Automation CI
 on: [push, pull_request]
 
 jobs:
-    validate:
-        runs-on: ubuntu-latest
+  validate:
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v7
+    defaults:
+      run:
+        working-directory: ./AutomationPractice_01
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v7
-              with:
-                  node-version: "24"
-                  package-manager-cache: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-            - name: Run validation
-              working-directory: ./AutomationPractice_01
-              run: |
-                  npm ci
-                  npm run validate
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
 
-            - name: Upload test report
-              if: always()
-              uses: actions/upload-artifact@v7
-              with:
-                  name: test-report
-                  path: ./AutomationPractice_01/test-report.json
+      - name: Install dependencies
+        run: |
+          npm ci
+
+      - name: Run validation
+        run: |
+          npm run validate
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: ./AutomationPractice_01/test-results.json
+
+  playwright:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./AutomationPractice_02
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: |
+          npm ci
+
+      - name: Install Playwright Browsers
+        run: |
+          npx playwright install --with-deps
+
+      - name: Run Playwright tests
+        run: |
+          npx playwright test
